@@ -138,6 +138,16 @@ def test_image_social_cards(meta_tags):
     )
 
 
+@pytest.mark.sphinx('html', testroot='social-cards-dollar')
+def test_social_cards_dollar_signs(app: Sphinx):
+    """Dollar signs in page metadata should not be parsed as mathtext."""
+    pytest.importorskip('matplotlib')
+    app.build(force_all=True)
+    assert app.statuscode == 0
+    images = list((app.outdir / '_images/social_previews').glob('*.png'))
+    assert len(images) == 1
+
+
 @pytest.mark.sphinx('html', testroot='type')
 def test_type(og_meta_tags):
     assert get_tag_content(og_meta_tags, 'type') == 'article'
