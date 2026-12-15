@@ -158,10 +158,12 @@ def render_social_card(
     fig, txt_site_title, txt_page_title, txt_description, txt_url = plt_objects
 
     # Update the matplotlib text objects with new text from this page
-    txt_site_title.set_text(site_title)
-    txt_page_title.set_text(page_title)
-    txt_description.set_text(description)
-    txt_url.set_text(siteurl)
+    # Escape dollar signs so Matplotlib does not parse page metadata as
+    # mathtext (including while calculating wrapped line widths).
+    txt_site_title.set_text(site_title.replace('$', r'\$'))
+    txt_page_title.set_text(page_title.replace('$', r'\$'))
+    txt_description.set_text(description.replace('$', r'\$'))
+    txt_url.set_text(siteurl.replace('$', r'\$'))
 
     # Save the image
     fig.savefig(path, facecolor=None)
